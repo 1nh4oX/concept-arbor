@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  A Codex skill for turning concept-heavy slides, PDFs, and lecture notes into collapsible HTML review trees.
+</p>
+
+<p align="center">
   <a href="README.md">中文 README</a> | English README
 </p>
 
@@ -130,7 +134,7 @@ Concept Arbor strongly prefers:
 ## Repository Structure
 
 ```text
-concept-arbor/
+concept-arbor-skill/
 ├── README.md
 ├── README.en.md
 ├── docs/

@@ -9,6 +9,10 @@
 </p>
 
 <p align="center">
+  一个面向 Codex 的 skill：把概念密集型课件、PDF、讲义整理成可折叠的 HTML 树状复习页。
+</p>
+
+<p align="center">
   中文 README | <a href="README.en.md">English README</a>
 </p>
 
@@ -144,7 +148,7 @@
 ## 仓库结构
 
 ```text
-concept-arbor/
+concept-arbor-skill/
 ├── README.md
 ├── docs/
 │   └── images/
