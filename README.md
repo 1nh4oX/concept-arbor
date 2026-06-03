@@ -5,6 +5,12 @@
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Codex-Skill-1f6feb.svg" alt="Codex Skill" />
+  <img src="https://img.shields.io/badge/output-Collapsible%20HTML%20Tree-b25d31.svg" alt="Collapsible HTML Tree" />
+</p>
+
+<p align="center">
   让线性课件，重新长回它本来该有的逻辑结构。
 </p>
 
@@ -209,20 +215,6 @@ concept-arbor-skill/
 - GitHub 上你看到的是 `Concept Arbor`
 - skill 里真正调用的是 `$shu-li-cheng-zhang`
 
-## 当前状态
-
-现在这版已经有：
-- 可复用的概念树工作流
-- 可折叠 HTML 模板
-- 详细解读模式规范
-- 概念分层与合并规则
-- 仓库首页 icon
-- 两张效果示意图
-
-接下来还很适合继续加：
-- 更多示例输入/输出
-- 不同课程类型的演示样例
-- 一份更完整的公开 demo
 
 ## 一句话总结
 
@@ -230,3 +222,7 @@ concept-arbor-skill/
 那 `树理成章` 更像是在做：
 
 **把线性课件里被压扁的知识关系，再一次立起来。**
+
+## License
+
+本项目采用 [MIT License](LICENSE)。

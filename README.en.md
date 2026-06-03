@@ -5,6 +5,12 @@
 </p>
 
 <p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License" /></a>
+  <img src="https://img.shields.io/badge/Codex-Skill-1f6feb.svg" alt="Codex Skill" />
+  <img src="https://img.shields.io/badge/output-Collapsible%20HTML%20Tree-b25d31.svg" alt="Collapsible HTML Tree" />
+</p>
+
+<p align="center">
   Let linear slides grow back into the logic they were supposed to have.
 </p>
 
@@ -168,15 +174,7 @@ So in practice:
 - on GitHub, the project is `Concept Arbor`
 - inside Codex, the skill is called with `$shu-li-cheng-zhang`
 
-## Current State
 
-This repo already includes:
-- a reusable concept-tree workflow
-- a collapsible HTML template
-- detailed explanation guidance
-- concept hierarchy and merge rules
-- a repo icon
-- two example screenshots
 
 ## One-Line Summary
 
@@ -184,3 +182,7 @@ If a normal summary "retells the slides,"
 Concept Arbor tries to:
 
 **rebuild the idea structure that linear slides flattened in the first place.**
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
