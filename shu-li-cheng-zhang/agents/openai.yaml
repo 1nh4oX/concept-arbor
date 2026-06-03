@@ -1,0 +1,6 @@
+interface:
+  display_name: "Concept Arbor"
+  short_description: "Turn dense slides into collapsible concept trees for review."
+  icon_small: "./assets/icon.jpg"
+  icon_large: "./assets/icon.jpg"
+  default_prompt: "Use $shu-li-cheng-zhang to turn these concept-heavy slides into a collapsible HTML review tree that preserves hierarchy, parallel frameworks, and key relationships for study."

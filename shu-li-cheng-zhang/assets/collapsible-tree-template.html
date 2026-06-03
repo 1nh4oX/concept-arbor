@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concept Tree Review</title>
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --panel: rgba(255, 251, 245, 0.96);
+      --ink: #1f1a15;
+      --muted: #6f655a;
+      --line: #d8cebf;
+      --depth-0: #1d6f73;
+      --depth-1: #6a8f2a;
+      --depth-2: #8f7a21;
+      --depth-3: #8e4f8b;
+      --depth-4: #7b4e2b;
+      --depth-5: #466b96;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top right, rgba(178, 93, 49, 0.08), transparent 28%),
+        linear-gradient(180deg, #fbf8f1 0%, var(--bg) 100%);
+    }
+
+    .wrap {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 16px 56px;
+    }
+
+    .hero,
+    .tree {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(48, 38, 24, 0.08);
+    }
+
+    .hero {
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(30px, 5vw, 50px);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .toolbar button {
+      border: 1px solid #c6b39d;
+      background: #fff7ed;
+      color: #463425;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .toolbar button:hover {
+      background: #ffefd9;
+    }
+
+    .tree {
+      padding: 20px 16px 28px;
+    }
+
+    .children {
+      margin-left: 20px;
+      padding-left: 18px;
+      border-left: 2px solid var(--line);
+      display: none;
+    }
+
+    .node.open > .children {
+      display: block;
+    }
+
+    .row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .toggle,
+    .spacer {
+      width: 22px;
+      flex: 0 0 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    .toggle {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      padding: 0;
+      color: inherit;
+    }
+
+    .caret {
+      width: 0;
+      height: 0;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-left: 10px solid currentColor;
+      opacity: 0.75;
+      transition: transform 0.15s ease;
+      transform-origin: 35% 50%;
+    }
+
+    .node.open > .row .caret {
+      transform: rotate(90deg);
+    }
+
+    .content {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 6px 0;
+    }
+
+    .headline {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+      line-height: 1.45;
+    }
+
+    .label {
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+      max-width: 920px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      font-size: 12px;
+      line-height: 1;
+      opacity: 0.88;
+      white-space: nowrap;
+    }
+
+    .depth-0 > .row .content { color: var(--depth-0); }
+    .depth-1 > .row .content { color: var(--depth-1); }
+    .depth-2 > .row .content { color: var(--depth-2); }
+    .depth-3 > .row .content { color: var(--depth-3); }
+    .depth-4 > .row .content { color: var(--depth-4); }
+    .depth-5 > .row .content { color: var(--depth-5); }
+
+    .depth-0 > .row .label { font-size: 22px; }
+    .depth-1 > .row .label { font-size: 18px; }
+    .depth-2 > .row .label,
+    .depth-3 > .row .label,
+    .depth-4 > .row .label,
+    .depth-5 > .row .label { font-size: 16px; }
+
+    @media (max-width: 720px) {
+      .wrap { padding: 12px 10px 36px; }
+      .hero, .tree { padding: 14px; }
+      .children { margin-left: 10px; padding-left: 12px; }
+      .depth-0 > .row .label { font-size: 19px; }
+      .depth-1 > .row .label { font-size: 17px; }
+      .depth-2 > .row .label,
+      .depth-3 > .row .label,
+      .depth-4 > .row .label,
+      .depth-5 > .row .label { font-size: 15px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Concept Tree Review</h1>
+      <p class="subtitle">Replace the title, subtitle, and data block for the specific course material.</p>
+      <div class="toolbar">
+        <button type="button" id="expandAll">全部展开</button>
+        <button type="button" id="collapseAll">全部折叠</button>
+      </div>
+    </section>
+    <section class="tree" id="tree"></section>
+  </div>
+
+  <script>
+    /*
+      Replace this block with the actual concept tree.
+      Fields:
+      - label: required
+      - tag: optional small badge
+      - desc: required for leaf nodes, optional elsewhere
+      - open: optional default expanded state
+      - children: optional nested nodes
+    */
+    const data = [
+      {
+        label: "Session 1: Main Theme 主题",
+        tag: "主题",
+        open: true,
+        children: [
+          {
+            label: "Framework A 框架A",
+            desc: "Explain the framework itself, not the fact that it is a node.",
+            children: [
+              { label: "Concept 1 概念1", desc: "Define or distinguish the concept." },
+              { label: "Concept 2 概念2", desc: "Explain its role in the framework." }
+            ]
+          },
+          {
+            label: "Case Study 案例",
+            tag: "案例",
+            children: [
+              { label: "Facts 事实" },
+              { label: "Stakeholders 利益相关者" },
+              { label: "Consequences 后果" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    function createNode(item, depth = 0) {
+      const node = document.createElement("div");
+      node.className = `node depth-${Math.min(depth, 5)}`;
+      const hasChildren = Array.isArray(item.children) && item.children.length > 0;
+      if (item.open) node.classList.add("open");
+
+      const row = document.createElement("div");
+      row.className = "row";
+
+      if (hasChildren) {
+        const toggle = document.createElement("button");
+        toggle.type = "button";
+        toggle.className = "toggle";
+        toggle.setAttribute("aria-expanded", item.open ? "true" : "false");
+        toggle.innerHTML = '<span class="caret"></span>';
+        toggle.addEventListener("click", () => {
+          node.classList.toggle("open");
+          toggle.setAttribute("aria-expanded", node.classList.contains("open") ? "true" : "false");
+        });
+        row.appendChild(toggle);
+      } else {
+        const spacer = document.createElement("span");
+        spacer.className = "spacer";
+        row.appendChild(spacer);
+      }
+
+      const content = document.createElement("div");
+      content.className = "content";
+
+      const headline = document.createElement("div");
+      headline.className = "headline";
+
+      const label = document.createElement("span");
+      label.className = "label";
+      label.textContent = item.label;
+      headline.appendChild(label);
+
+      if (item.tag) {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = item.tag;
+        headline.appendChild(tag);
+      }
+
+      content.appendChild(headline);
+
+      if (item.desc) {
+        const desc = document.createElement("div");
+        desc.className = "desc";
+        desc.textContent = item.desc;
+        content.appendChild(desc);
+      }
+
+      row.appendChild(content);
+      node.appendChild(row);
+
+      if (hasChildren) {
+        const children = document.createElement("div");
+        children.className = "children";
+        item.children.forEach(child => children.appendChild(createNode(child, depth + 1)));
+        node.appendChild(children);
+      }
+
+      return node;
+    }
+
+    const tree = document.getElementById("tree");
+    data.forEach(item => tree.appendChild(createNode(item, 0)));
+
+    function setAll(open) {
+      document.querySelectorAll(".node").forEach((node) => {
+        node.classList.toggle("open", open);
+        const btn = node.querySelector(":scope > .row .toggle");
+        if (btn) btn.setAttribute("aria-expanded", node.classList.contains("open") ? "true" : "false");
+      });
+    }
+
+    document.getElementById("expandAll").addEventListener("click", () => setAll(true));
+    document.getElementById("collapseAll").addEventListener("click", () => setAll(false));
+  </script>
+</body>
+</html>
